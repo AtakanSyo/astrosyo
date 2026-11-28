@@ -1,0 +1,170 @@
+---
+layout: ../../layouts/simLayout.astro
+title: "Synchrotron Self-Compton"
+subtitle: "How one cloud of electrons makes both X-rays and TeV gamma rays"
+category: simulation
+storyType: physics
+writer: Astrosyo
+pubDate: '2026-11-28'
+description: "An interactive visualization of synchrotron self-Compton emission: watch electrons in a magnetised blob make synchrotron light and then kick it up to gamma rays, see the two-hump spectrum of blazars like Markarian 421, and find out why no radio source can be hotter than about a trillion degrees."
+postColor: rgba(22, 16, 44, 1)
+slug: synchrotron-self-compton
+imageDir: /images/synchrotron-self-compton
+thumbnail: /images/synchrotron-self-compton/thumbnail.webp
+keywords:
+  - synchrotron self-compton
+  - ssc emission
+  - inverse compton scattering
+  - blazar spectrum
+  - markarian 421
+  - inverse compton catastrophe
+lang: en
+---
+
+import SimPostSchema from "../../components/SimPostSchema.astro";
+import Changelog from "../../components/Changelog.astro";
+import Katex from "../../components/Katex.astro";
+import SynchrotronSelfCompton from "../../components/simulations/synchrotron-self-compton/SynchrotronSelfCompton.jsx";
+
+<figure class="post-figure post-figure-md" id="simulation">
+  <SynchrotronSelfCompton client:visible />
+</figure>
+
+Some of the most violent objects in the universe shine twice. Fast electrons
+spiralling in a magnetic field give off
+[synchrotron radiation](/posts/synchrotron-radiation). Then the same
+electrons run into the light they just made and kick it up to far higher
+energies by [inverse Compton scattering](/posts/compton-scattering). One
+population of electrons, one blob of plasma, two kinds of light: synchrotron
+self-Compton, or SSC. It is why the jets of blazars glow in both X-rays and
+TeV gamma rays, and why no radio source can look hotter than about a
+trillion degrees for long.
+
+## Two humps
+
+An electron with Lorentz factor <Katex tex="\gamma" /> (its energy divided by
+its rest energy) in a magnetic field <Katex tex="B" /> radiates synchrotron
+light that peaks near
+
+$$
+\nu_\text{sync} \approx 4.2~\text{MHz} \times \gamma^2 \times \frac{B}{1~\text{G}}
+$$
+
+When the same electron then meets one of those photons, it hands it energy.
+Seen from the electron the photon arrives head-on and blueshifted by
+<Katex tex="\gamma" />; it bounces off, and seen from outside it is boosted by
+<Katex tex="\gamma" /> again. So each scattering lifts the photon's frequency by
+about <Katex tex="\gamma^2" />:
+
+$$
+\nu_\text{IC} \approx \tfrac{4}{3}\,\gamma^2\,\nu_\text{sync}
+$$
+
+For electrons with <Katex tex="\gamma = 10^5" /> that's a factor of ten
+billion: X-rays become TeV gamma rays. Plot the light against frequency and
+you get a spectrum with two humps, the second a copy of the first, shifted
+up by <Katex tex="\gamma^2" />.
+
+There is a ceiling. A photon can't come away with more energy than the
+electron had, <Katex tex="\gamma m_e c^2" />. When the photon, seen from the
+electron, carries more than the electron's rest energy, the scattering
+becomes inefficient: this is the Klein–Nishina regime, and it holds the
+gamma-ray hump down. Markarian 421 and 501 sit right in it, which is why
+their gamma-ray peaks move less than their X-ray peaks when they flare.
+
+## How bright is the second hump?
+
+Synchrotron light comes from electrons swerving in the magnetic field;
+inverse Compton light, from electrons scattering photons. Both have the same
+cross-section, so the share of the electrons' energy that goes into each is
+simply how much energy there is in each:
+
+$$
+\frac{L_\text{IC}}{L_\text{sync}} = \frac{U_\text{rad}}{U_B}
+$$
+
+the energy density in photons over the energy density of the magnetic field.
+A compact, bright blob with a weak field is dominated by its gamma rays; a
+spread-out one with a strong field, by its synchrotron light. Measure both
+humps and their peaks, and you can work out the blob's magnetic field, its
+size and how fast it's moving, which is how astronomers weigh up jets they
+can never resolve.
+
+## Blazars
+
+A blazar is a galaxy with a supermassive black hole firing a jet almost
+straight at us. Matter in the jet moves at nearly the speed of light, so its
+light is Doppler boosted: every frequency is multiplied by the Doppler factor
+<Katex tex="\delta" />, often 10 to 30, and the brightness by
+<Katex tex="\delta^4" /> or so. Their spectra show the two humps clearly.
+
+- **Markarian 421**, 400 million light-years away, was the first galaxy
+  seen in TeV gamma rays, in 1992. Its synchrotron hump is in X-rays and its
+  second in TeV gamma rays, and when it flares, the X-rays and gamma rays
+  rise and fall together. That lockstep is the clearest sign of SSC: one set
+  of electrons making both.
+- **Markarian 501**, in its great 1997 outburst, pushed its synchrotron
+  hump up past 100 keV while blazing in TeV gamma rays.
+- **Low-peaked blazars**, with slower electrons, peak in the infrared and in
+  X-rays or gamma rays. In many of these, light from outside the jet (from
+  the disc or the gas around the black hole) is scattered too: "external
+  Compton" rather than self-Compton.
+
+The same physics turned up in a gamma-ray burst. In January 2019 the MAGIC
+telescopes caught GRB 190114C at TeV energies, the first burst ever seen
+there, and its TeV afterglow is explained as synchrotron self-Compton in the
+blast wave. The Crab Nebula's TeV glow is largely the nebula's own
+synchrotron light, scattered by its electrons.
+
+## The Compton catastrophe
+
+SSC also sets a limit on how bright a radio source can be. Radio
+astronomers describe brightness as a temperature: the temperature a black
+body would need to shine that brightly. The more compact and bright a
+source, the more its synchrotron photons crowd together, and the more
+scattering they get. In 1969 Kenneth Kellermann and Ivan Pauliny-Toth showed
+that the second hump outgrows the first at a brightness temperature of
+about <Katex tex="10^{12}" /> K, roughly as
+
+$$
+\frac{L_\text{IC}}{L_\text{sync}} \approx \left(\frac{T_b}{10^{12}~\text{K}}\right)^5
+$$
+
+Above that, each round of scattering is brighter than the last: the first
+scattered photons get scattered again, and again. The electrons would lose
+their energy almost at once, and the source would quickly cool back below
+the limit. This is the inverse Compton catastrophe, shown in the second
+panel.
+
+Yet radio telescopes linked across continents regularly measure blazar
+cores above <Katex tex="10^{12}" /> K, and the space radio telescope
+RadioAstron found more than <Katex tex="10^{13}" /> K in the quasar 3C 273.
+Doppler boosting is the way out: a jet coming towards us looks hotter by a
+factor of <Katex tex="\delta" />, so in its own frame it is safely below the
+limit. The catastrophe that never happens is one of the clearest clues that
+these jets move at nearly the speed of light.
+
+<SimPostSchema
+  title="Synchrotron Self-Compton"
+  description="An interactive visualization of synchrotron self-Compton emission: watch electrons in a magnetised blob make synchrotron light and then kick it up to gamma rays, see the two-hump spectrum of blazars like Markarian 421, and find out why no radio source can be hotter than about a trillion degrees."
+  url="https://astrosyo.com/posts/synchrotron-self-compton"
+  datePublished="2026-11-28"
+  authorName="Astrosyo"
+  keywords={["synchrotron self-compton", "ssc emission", "inverse compton scattering", "blazar spectrum", "markarian 421", "inverse compton catastrophe"]}
+  image="/images/synchrotron-self-compton/thumbnail.webp"
+  articleSection="Astronomy"
+  isAccessibleForFree={true}
+  publisherName="Astrosyo"
+  publisherLogo="/images/shared/logo.webp"
+  hasPart={{
+    "@type": "SoftwareApplication",
+    "name": "Synchrotron Self-Compton",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires modern browser",
+    "url": "https://astrosyo.com/posts/synchrotron-self-compton#simulation",
+    "description": "Interactive animation of electrons in a magnetised blob making synchrotron photons and boosting them by inverse Compton scattering, with the two-hump spectrum, the Klein–Nishina limit and blazar presets, plus a brightness-temperature panel showing the inverse Compton catastrophe and Doppler boosting."
+  }}
+/>
+
+<Changelog entries={["2026-11-28: Published."]} />
