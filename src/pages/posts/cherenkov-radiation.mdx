@@ -1,0 +1,157 @@
+---
+layout: ../../layouts/simLayout.astro
+title: "Cherenkov Radiation"
+subtitle: "The blue glow of particles that outrun light"
+category: simulation
+storyType: physics
+writer: Astrosyo
+pubDate: '2026-11-29'
+description: "An interactive visualization of Cherenkov radiation: watch a particle outrun light in water and its light pile up into a cone, see why the glow is blue, and find out how neutrino detectors and gamma-ray telescopes use the flash."
+postColor: rgba(6, 22, 44, 1)
+slug: cherenkov-radiation
+imageDir: /images/cherenkov-radiation
+thumbnail: /images/cherenkov-radiation/thumbnail.webp
+keywords:
+  - cherenkov radiation
+  - cherenkov light
+  - why do nuclear reactors glow blue
+  - cherenkov angle
+  - super-kamiokande
+  - cherenkov telescope
+lang: en
+---
+
+import SimPostSchema from "../../components/SimPostSchema.astro";
+import Changelog from "../../components/Changelog.astro";
+import Katex from "../../components/Katex.astro";
+import CherenkovRadiation from "../../components/simulations/cherenkov-radiation/CherenkovRadiation.jsx";
+
+<figure class="post-figure post-figure-md" id="simulation">
+  <CherenkovRadiation client:visible />
+</figure>
+
+Look into the pool of a working nuclear reactor and the core glows an
+electric blue. Nothing there is hot enough to glow; the light comes from
+electrons moving faster than light. Not faster than light in a vacuum, which
+nothing can beat, but faster than light in water, where it is slowed to
+three quarters of its usual speed. A charged particle that outruns light in
+a medium makes a kind of sonic boom of light: Cherenkov radiation.
+
+## A boom made of light
+
+A charged particle passing through water or glass jostles the molecules
+along its path, and each one sends out a little ripple of light. Normally
+the ripples spread ahead of the particle and cancel out, and nothing is
+seen. But light in a medium of refractive index <Katex tex="n" /> travels at
+only <Katex tex="c/n" />. If the particle goes faster than that, it leaves
+its own ripples behind, and they pile up along a cone, just as the waves
+from a speedboat pile up into a wake, or the sound of a supersonic jet into
+a shock cone.
+
+The light leaves at an angle <Katex tex="\theta" /> to the particle's track,
+set by how far the particle outruns the light. In the time the light covers
+<Katex tex="c t/n" />, the particle covers <Katex tex="\beta c t" />, where
+<Katex tex="\beta" /> is its speed as a fraction of <Katex tex="c" />:
+
+$$
+\cos\theta = \frac{1}{n\beta}
+$$
+
+Below <Katex tex="\beta = 1/n" /> there is no solution and no light. Just
+above it the cone is a narrow needle; as the particle approaches the speed
+of light it opens out, to at most 41° in water, 1.4° in air and 66° in
+diamond. Measure the angle and you know the particle's speed.
+
+The threshold depends on the particle's mass. In water, an electron needs
+only 0.26 MeV of kinetic energy to glow; a muon, 200 times heavier, needs
+54 MeV, and a proton 480 MeV.
+
+## Why blue?
+
+In 1937 Ilya Frank and Igor Tamm worked out how much light a particle
+gives off. For a particle of charge <Katex tex="ze" />, the number of photons
+per unit length and per unit wavelength is
+
+$$
+\frac{d^2N}{dx\,d\lambda} = \frac{2\pi\alpha z^2}{\lambda^2}\,\sin^2\theta
+$$
+
+where <Katex tex="\alpha \approx 1/137" />. The <Katex tex="1/\lambda^2" />
+means short wavelengths win: three violet photons for every red one, and
+even more in the ultraviolet. That is the blue. It is also faint. A fast
+muon in water makes about 200 visible photons per centimetre, while losing
+two million electronvolts of energy over that centimetre in other ways;
+Cherenkov light carries away less than a thousandth of it.
+
+Pavel Cherenkov first saw the glow in 1934, in bottles of liquid lit by
+radium, working in the dark after letting his eyes adjust for an hour.
+Cherenkov, Frank and Tamm shared the 1958 Nobel Prize in Physics. Oliver
+Heaviside had predicted something like it back in 1888, but his work was
+forgotten.
+
+## Catching neutrinos
+
+Neutrinos hardly ever interact with anything, so the only way to catch them
+is to watch a lot of matter for the rare flash when one does. When a
+neutrino hits a nucleus in water, it can make a fast muon or electron, which
+glows.
+
+- **Super-Kamiokande**, in a mine in Japan, is a tank of 50,000 tonnes of
+  ultra-pure water lined with 11,000 light sensors. A muon's cone lands on
+  the wall as a crisp ring; an electron, which scatters and showers, makes
+  a fuzzy one. Counting the two kinds of ring, it showed in 1998 that
+  neutrinos change type as they travel, and so have mass: the 2015 Nobel
+  Prize for Takaaki Kajita.
+- **IceCube**, at the South Pole, uses a cubic kilometre of Antarctic ice
+  instead, with 5,160 sensors frozen into it. In 2013 it found the first
+  high-energy neutrinos from deep space.
+- **Particle physics detectors** use Cherenkov light to tell particles
+  apart. In aerogel, a glass foam with <Katex tex="n" /> just above 1,
+  particles of the same momentum glow or don't depending on their mass.
+
+## A flash in the sky
+
+When a high-energy gamma ray from space hits the top of the atmosphere, it
+sets off a shower of billions of electrons and positrons, almost all moving
+faster than light in air. Air barely slows light, by just 0.03% at sea
+level and less higher up, so the light leaves at less than 1.5° to the track. Seen from the
+ground, the shower is a flash of blue light a few billionths of a second
+long, lighting a pool about 250 m across.
+
+Telescopes like H.E.S.S. in Namibia, MAGIC on La Palma and VERITAS in Arizona
+spread big mirrors across that pool and photograph the flash, working out
+where the gamma ray came from and how much energy it carried. The Cherenkov
+Telescope Array Observatory, now being built in Chile and on La Palma, will
+use more than 60 of them. This is how the TeV gamma rays from blazars, the
+Crab Nebula and gamma-ray bursts are seen: see
+[synchrotron self-Compton](/posts/synchrotron-self-compton) for where they
+come from.
+
+Astronauts see it too. With their eyes closed, many report flashes of light,
+some of them Cherenkov light from cosmic rays shooting through the fluid in
+their eyeballs.
+
+<SimPostSchema
+  title="Cherenkov Radiation"
+  description="An interactive visualization of Cherenkov radiation: watch a particle outrun light in water and its light pile up into a cone, see why the glow is blue, and find out how neutrino detectors and gamma-ray telescopes use the flash."
+  url="https://astrosyo.com/posts/cherenkov-radiation"
+  datePublished="2026-11-29"
+  authorName="Astrosyo"
+  keywords={["cherenkov radiation", "cherenkov light", "why do nuclear reactors glow blue", "cherenkov angle", "super-kamiokande", "cherenkov telescope"]}
+  image="/images/cherenkov-radiation/thumbnail.webp"
+  articleSection="Astronomy"
+  isAccessibleForFree={true}
+  publisherName="Astrosyo"
+  publisherLogo="/images/shared/logo.webp"
+  hasPart={{
+    "@type": "SoftwareApplication",
+    "name": "Cherenkov Radiation",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires modern browser",
+    "url": "https://astrosyo.com/posts/cherenkov-radiation#simulation",
+    "description": "Interactive animation of a charged particle outrunning light in water, ice, air, glass, aerogel or diamond, with the wavelets piling up into a cone of blue light, the threshold energy, the Frank–Tamm photon yield and spectrum, and a side view of the light pool an air shower casts on gamma-ray telescopes."
+  }}
+/>
+
+<Changelog entries={["2026-11-29: Published."]} />
