@@ -1,0 +1,175 @@
+---
+layout: ../../layouts/simLayout.astro
+title: "Diffusive Shock Acceleration"
+subtitle: "How shock waves turn ordinary particles into cosmic rays"
+category: simulation
+storyType: physics
+writer: Astrosyo
+pubDate: '2026-11-30'
+description: "An interactive visualization of first-order Fermi acceleration (diffusive shock acceleration): watch particles bounce back and forth across a shock and gain energy each time, see why strong shocks make the same E⁻² spectrum everywhere, and find out how high a supernova remnant can push a cosmic ray."
+postColor: rgba(30, 14, 40, 1)
+slug: diffusive-shock-acceleration
+imageDir: /images/diffusive-shock-acceleration
+thumbnail: /images/diffusive-shock-acceleration/thumbnail.webp
+keywords:
+  - diffusive shock acceleration
+  - first-order fermi acceleration
+  - fermi acceleration
+  - cosmic ray acceleration
+  - supernova remnant cosmic rays
+  - shock acceleration spectrum
+lang: en
+---
+
+import SimPostSchema from "../../components/SimPostSchema.astro";
+import Changelog from "../../components/Changelog.astro";
+import Katex from "../../components/Katex.astro";
+import DiffusiveShockAcceleration from "../../components/simulations/diffusive-shock-acceleration/DiffusiveShockAcceleration.jsx";
+
+<figure class="post-figure post-figure-md" id="simulation">
+  <DiffusiveShockAcceleration client:visible />
+</figure>
+
+Every second, a few cosmic rays pass through your body: atomic nuclei that
+have crossed the galaxy at nearly the speed of light, some carrying more
+energy than any particle we can make on Earth. Something out there is a far
+better accelerator than the Large Hadron Collider. The leading explanation is
+surprisingly simple: a particle caught at a shock wave, bouncing back and
+forth across it, picking up a little energy every time. It is called
+diffusive shock acceleration, or first-order Fermi acceleration.
+
+## Fermi's idea
+
+In 1949 Enrico Fermi suggested that cosmic rays gain their energy by
+bouncing off moving magnetic clouds in interstellar space. A particle that
+meets a cloud head-on comes away with more energy, like a tennis ball hit by
+an oncoming racket; one that is caught from behind comes away with less.
+Head-on meetings are slightly more common, so on average particles gain, but
+only by a fraction of order <Katex tex="(V/c)^2" />, where <Katex tex="V" /> is
+the clouds' speed. Since clouds move at a few tens of km/s, that is
+hopelessly slow. This is second-order Fermi acceleration: second order in
+<Katex tex="V/c" />.
+
+## Shocks do it better
+
+In 1977 and 1978, several people independently found a way to make every
+bounce head-on: Ian Axford, Ernst Leer and George Skadron; Germogen
+Krymsky; Tony Bell; and Roger Blandford and Jeremiah Ostriker.
+
+A shock is an abrupt jump in a flowing gas, where it slows down suddenly
+and is squeezed, like the bow wave of a supersonic plane. Sit on the shock:
+gas pours in from ahead (upstream) at speed <Katex tex="u_1" /> and leaves
+behind it (downstream), compressed, at a slower <Katex tex="u_2" />. Both
+sides carry tangled magnetic fields that scatter fast particles, so a fast
+particle wanders back and forth across the shock. And whichever way it
+crosses, the gas on the other side is coming towards it: the gas on the two
+sides closes in at <Katex tex="u_1 - u_2" />. Every crossing is a head-on
+collision, and each round trip gains, on average,
+
+$$
+\left\langle \frac{\Delta E}{E} \right\rangle = \frac{4}{3}\,\frac{u_1 - u_2}{c}
+$$
+
+This time the gain is first order in the speed. For a supernova blast wave
+at 5,000 km/s, that is about 1.7% per round trip.
+
+There is a catch. Each time the particle is downstream, the flow may sweep
+it away before it finds its way back. The chance of that is about
+<Katex tex="4u_2/c" /> per round trip, which for the same shock is also about
+1.7%. So a typical particle makes around sixty round trips and roughly
+doubles or triples its energy; a few, by luck, make hundreds or thousands,
+and those become cosmic rays.
+
+## The same spectrum everywhere
+
+Gaining a fixed fraction each round trip, and escaping with a fixed chance,
+produces a power law: the number of particles with energy <Katex tex="E" />
+falls as <Katex tex="E^{-s}" />. Remarkably, <Katex tex="s" /> depends on
+just one thing, the compression ratio <Katex tex="r = u_1/u_2" />:
+
+$$
+N(E) \propto E^{-s}, \qquad s = \frac{r + 2}{r - 1}
+$$
+
+Not the shock's speed, the magnetic field or how the particles scatter. And
+the compression of a strong shock in an ordinary gas can't exceed 4, which
+gives <Katex tex="s = 2" />: every strong shock in the universe makes the same
+<Katex tex="E^{-2}" /> spectrum, with equal energy in every factor of ten.
+Weaker shocks squeeze less and make steeper spectra.
+
+The cosmic rays reaching Earth fall off more steeply, as about
+<Katex tex="E^{-2.7}" />, because the most energetic ones leak out of the
+galaxy faster than the rest, before they reach us.
+
+## Seeing it at work
+
+Electrons are accelerated too, and electrons spiralling in magnetic fields
+give off [synchrotron radiation](/posts/synchrotron-radiation). An
+<Katex tex="E^{-2}" /> electron spectrum gives radio emission falling with
+frequency as <Katex tex="\nu^{-0.5}" />, and young supernova remnants
+typically show indices near 0.5 to 0.7.
+
+- **SN 1006**, the brightest supernova in recorded history, glows in X-ray
+  synchrotron light along its rims. Japan's ASCA satellite found that in
+  1995: electrons at around 100 TeV, the first clear sign that shocks
+  accelerate particles to such energies.
+- **Proton acceleration** was harder to prove, since protons don't
+  radiate much. In 2013 the Fermi gamma-ray telescope found the signature
+  of pions, made when accelerated protons hit gas, in the supernova
+  remnants IC 443 and W44.
+- **Galaxy cluster mergers** drive shocks millions of light-years long
+  through the hot gas between galaxies. They light up as "radio relics";
+  the "Sausage" relic has a radio index near 0.6, which fits a Mach 4.6
+  shock.
+- **Earth's bow shock**, where the solar wind meets Earth's magnetic field,
+  is the one shock we can fly through. Spacecraft measure particles being
+  accelerated there directly.
+
+## How high can it go?
+
+The catch is time. Each round trip takes longer as the particle's energy
+grows, because faster particles wander farther before they're turned around.
+A shock can only push particles as far as its age allows, roughly
+
+$$
+E_\text{max} \approx \tfrac{3}{20}\, Z e B\, u_1^2\, t
+$$
+
+for a nucleus of charge <Katex tex="Ze" /> in a field <Katex tex="B" />, if
+the particles are scattered as often as physics allows. With the galaxy's
+ordinary field of a few microgauss, a supernova remnant tops out at tens of
+TeV. Yet the cosmic-ray spectrum runs smoothly up to the "knee" at about
+3 PeV, which is thought to mark the limit of our galaxy's accelerators.
+
+The thin X-ray rims of young remnants suggest a way out: the fields there
+are a hundred times stronger than normal. In 2004 Tony Bell showed that the
+accelerated cosmic rays themselves, streaming ahead of the shock, can amplify
+the magnetic field that scatters them. Whether supernova remnants really
+reach PeV energies is still open: in 2021 the LHAASO observatory in China
+found gamma rays above 100 TeV from a dozen sources in our galaxy, one of them reaching 1.4 PeV, but which
+objects are these "PeVatrons" is still being worked out.
+
+<SimPostSchema
+  title="Diffusive Shock Acceleration"
+  description="An interactive visualization of first-order Fermi acceleration (diffusive shock acceleration): watch particles bounce back and forth across a shock and gain energy each time, see why strong shocks make the same E⁻² spectrum everywhere, and find out how high a supernova remnant can push a cosmic ray."
+  url="https://astrosyo.com/posts/diffusive-shock-acceleration"
+  datePublished="2026-11-30"
+  authorName="Astrosyo"
+  keywords={["diffusive shock acceleration", "first-order fermi acceleration", "fermi acceleration", "cosmic ray acceleration", "supernova remnant cosmic rays", "shock acceleration spectrum"]}
+  image="/images/diffusive-shock-acceleration/thumbnail.webp"
+  articleSection="Astronomy"
+  isAccessibleForFree={true}
+  publisherName="Astrosyo"
+  publisherLogo="/images/shared/logo.webp"
+  hasPart={{
+    "@type": "SoftwareApplication",
+    "name": "Diffusive Shock Acceleration",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires modern browser",
+    "url": "https://astrosyo.com/posts/diffusive-shock-acceleration#simulation",
+    "description": "Interactive animation of particles bouncing back and forth across a shock and gaining energy at each crossing, with a Monte Carlo energy spectrum that follows the predicted power law for any shock strength, plus a calculator for the maximum energy a supernova remnant can reach, compared with the cosmic-ray knee."
+  }}
+/>
+
+<Changelog entries={["2026-11-30: Published."]} />
