@@ -687,3 +687,6 @@ figcaption {
   font-size: 0.95rem;
   line-height: 1.4;
 }
+
+/* Larger review images retain the standard responsive width limit. */
+.post-image-lg.post-image-xl { max-height: 96vh; }
