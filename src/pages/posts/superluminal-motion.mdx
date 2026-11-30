@@ -1,0 +1,149 @@
+---
+layout: ../../layouts/simLayout.astro
+title: "Superluminal Motion"
+subtitle: "Jets that seem to outrun light, and the trick behind them"
+category: simulation
+storyType: physics
+writer: Astrosyo
+pubDate: '2026-11-30'
+description: "An interactive visualization of superluminal motion: watch a blob in a black hole's jet chase its own light and appear to cross the sky faster than light, see why the illusion peaks at βγ, and solve a two-sided jet for its true speed and angle."
+postColor: rgba(36, 22, 10, 1)
+slug: superluminal-motion
+imageDir: /images/superluminal-motion
+thumbnail: /images/superluminal-motion/thumbnail.webp
+keywords:
+  - superluminal motion
+  - apparent superluminal motion
+  - faster than light jets
+  - relativistic jets
+  - m87 jet
+  - grs 1915+105
+lang: en
+---
+
+import SimPostSchema from "../../components/SimPostSchema.astro";
+import Changelog from "../../components/Changelog.astro";
+import Katex from "../../components/Katex.astro";
+import SuperluminalMotion from "../../components/simulations/superluminal-motion/SuperluminalMotion.jsx";
+
+<figure class="post-figure post-figure-md" id="simulation">
+  <SuperluminalMotion client:visible />
+</figure>
+
+In 1971, two teams of radio astronomers linking dishes across the United
+States watched blobs in the quasars 3C 279 and 3C 273 drift away from their
+cores. Given how far away those quasars are, the blobs were crossing space
+at several times the speed of light. Nothing can do that. Yet the motion was
+real, and it has since been measured in hundreds of jets. The explanation is
+not new physics but a trick of timing, and Martin Rees had predicted it five
+years earlier.
+
+## Chasing its own light
+
+Picture a blob of plasma shot out of a black hole at 99.5% of the speed of
+light, aimed 17° away from us. It sends out light the whole way. Light
+leaving it at the start heads towards Earth with a head start; but the blob
+is chasing that light at nearly the same speed, almost in the same
+direction. So light it sends out years later arrives only a little after
+the first.
+
+Suppose the blob travels for 20 years. Over that time it moves about 6
+light-years sideways across our view, but the light from the end of its
+trip arrives only about one year after the light from the start. To us, it
+has crossed 6 light-years in one year: six times the speed of light.
+
+For a blob moving at speed <Katex tex="\beta c" /> at angle
+<Katex tex="\theta" /> to our line of sight, the apparent speed is
+
+$$
+\beta_\text{app} = \frac{\beta \sin\theta}{1 - \beta \cos\theta}
+$$
+
+The numerator is how fast it moves across the sky; the denominator is how
+much its light is bunched up, because it is chasing it.
+
+## How fast can it look?
+
+Side-on, a blob looks exactly as fast as it is: no chasing. Straight at us,
+it doesn't move across the sky at all. In between, the illusion peaks at
+<Katex tex="\cos\theta = \beta" />, where the apparent speed is
+
+$$
+\beta_\text{app,max} = \beta\gamma
+$$
+
+with <Katex tex="\gamma = 1/\sqrt{1-\beta^2}" /> the Lorentz factor. That
+works backwards too: seeing a blob move at 6 c means the jet's Lorentz
+factor must be at least <Katex tex="\sqrt{1 + 6^2} \approx 6.1" />, so its
+true speed is at least 98.6% of the speed of light. Superluminal motion is
+how we know black hole jets are relativistic.
+
+The same bunching makes approaching jets look much brighter. Their light is
+squeezed in time and shifted to higher frequencies by the Doppler factor
+<Katex tex="\delta" />, and their brightness goes up by roughly
+<Katex tex="\delta^3" />. A jet aimed nearly at us, a blazar, can be boosted
+thousands of times, while the jet on the far side, heading away, fades from
+view. That is why most quasar jets look one-sided.
+
+## Some famous examples
+
+- **3C 273 and 3C 279**, the first superluminal sources, found in 1971 with
+  very long baseline interferometry. Blobs in 3C 279 have appeared to move
+  at around 20 c, needing Lorentz factors of 20 or more.
+- **M87**, 54 million light-years away, whose jet the Hubble Space Telescope
+  tracked in 1999: knots moving at about 6 c, the first superluminal motion
+  seen in visible light. M87's black hole was later the first ever imaged.
+- The **MOJAVE** program has followed hundreds of jets with the Very Long
+  Baseline Array since the 1990s, finding apparent speeds up to about 50 c.
+
+## Two jets, one answer
+
+One jet alone can't tell you its true speed and angle: a fast jet at a wide
+angle and a slower one at a narrow angle can look identical. But in 1994
+Félix Mirabel and Luis Rodríguez found a black hole in our own galaxy,
+GRS 1915+105, firing blobs in both directions. The approaching one appeared
+to move at 1.25 c, the receding one at 0.65 c.
+
+Two blobs, launched together at the same speed in opposite directions, give
+two equations. The ratio of their angular speeds alone gives
+
+$$
+\beta\cos\theta = \frac{\mu_a - \mu_r}{\mu_a + \mu_r}
+$$
+
+and the distance turns angular speed into real speed, giving
+<Katex tex="\beta" /> and <Katex tex="\theta" /> separately: 0.92 c at 70° for
+GRS 1915+105. It also sets a limit: the source can't be farther than
+<Katex tex="c/\sqrt{\mu_a\mu_r}" />, or the blobs would need to move faster
+than light for real. A year later GRO J1655−40 turned out to be another
+such "microquasar", with jets at 0.92 c seen almost side-on.
+
+These are miniature versions of quasar jets, powered by black holes a few
+times the mass of the Sun instead of billions, and changing in days instead
+of years. They let us watch, in a human lifetime, the same physics that
+plays out over millennia in distant galaxies.
+
+<SimPostSchema
+  title="Superluminal Motion"
+  description="An interactive visualization of superluminal motion: watch a blob in a black hole's jet chase its own light and appear to cross the sky faster than light, see why the illusion peaks at βγ, and solve a two-sided jet for its true speed and angle."
+  url="https://astrosyo.com/posts/superluminal-motion"
+  datePublished="2026-11-30"
+  authorName="Astrosyo"
+  keywords={["superluminal motion", "apparent superluminal motion", "faster than light jets", "relativistic jets", "m87 jet", "grs 1915+105"]}
+  image="/images/superluminal-motion/thumbnail.webp"
+  articleSection="Astronomy"
+  isAccessibleForFree={true}
+  publisherName="Astrosyo"
+  publisherLogo="/images/shared/logo.webp"
+  hasPart={{
+    "@type": "SoftwareApplication",
+    "name": "Superluminal Motion",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires modern browser",
+    "url": "https://astrosyo.com/posts/superluminal-motion#simulation",
+    "description": "Interactive animation of a relativistic blob chasing its own light, showing how its apparent position on the sky moves faster than light, with the apparent speed against viewing angle, the Doppler factor and presets for M87, 3C 273, 3C 279 and GRS 1915+105, plus a two-sided jet solver that recovers the true speed and angle from both proper motions."
+  }}
+/>
+
+<Changelog entries={["2026-11-30: Published."]} />
