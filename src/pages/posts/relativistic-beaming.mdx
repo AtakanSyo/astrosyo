@@ -1,0 +1,149 @@
+---
+layout: ../../layouts/simLayout.astro
+title: "Relativistic Beaming"
+subtitle: "Why things moving near the speed of light shine like headlights"
+category: simulation
+storyType: physics
+writer: Astrosyo
+pubDate: '2026-11-30'
+description: "An interactive visualization of relativistic beaming: watch a source's light crowd into a forward cone as it speeds up, see how Doppler boosting makes blazars blinding and counterjets vanish, and find out how beaming bends a gamma-ray burst's afterglow."
+postColor: rgba(14, 18, 44, 1)
+slug: relativistic-beaming
+imageDir: /images/relativistic-beaming
+thumbnail: /images/relativistic-beaming/thumbnail.webp
+keywords:
+  - relativistic beaming
+  - doppler boosting
+  - headlight effect
+  - relativistic aberration
+  - blazar
+  - gamma-ray burst jet break
+lang: en
+---
+
+import SimPostSchema from "../../components/SimPostSchema.astro";
+import Changelog from "../../components/Changelog.astro";
+import Katex from "../../components/Katex.astro";
+import RelativisticBeaming from "../../components/simulations/relativistic-beaming/RelativisticBeaming.jsx";
+
+<figure class="post-figure post-figure-md" id="simulation">
+  <RelativisticBeaming client:visible />
+</figure>
+
+A lamp at rest shines equally in all directions. Set it moving at nearly
+the speed of light and something strange happens: almost all its light
+pours out ahead of it, in a narrow, blinding beam, while from behind it
+fades to a dim red glow. Nothing about the lamp has changed. This is
+relativistic beaming, and it decides what we see of the fastest things in
+the universe: black hole jets, gamma-ray bursts, and the electrons whose
+light we call synchrotron radiation.
+
+## The headlight effect
+
+In the lamp's own frame, light goes out evenly in every direction. Seen by
+us, as the lamp rushes forward, the directions are squeezed towards the
+front. Light the lamp sends out exactly sideways, in its own frame, reaches
+us at an angle
+
+$$
+\sin\theta = \frac{1}{\gamma}
+$$
+
+from the direction of motion, where <Katex tex="\gamma = 1/\sqrt{1-v^2/c^2}" />
+is the Lorentz factor. Half of all the light is crammed into that cone. At
+<Katex tex="\gamma = 10" /> its edge is under 6° from straight ahead; at
+<Katex tex="\gamma = 300" />, about 0.2°.
+
+It is the same effect as running through vertical rain: the drops seem to
+come at you from in front. This is called relativistic aberration, and
+starlight shows a tiny version of it as Earth moves round the Sun.
+
+## Brighter and bluer
+
+The crowding is only half the story. Light from an approaching source is
+also blueshifted by the Doppler factor
+
+$$
+\delta = \frac{1}{\gamma\,(1 - \beta\cos\theta)}
+$$
+
+which reaches about <Katex tex="2\gamma" /> head-on. Each photon carries more
+energy, the photons arrive more often, and they are packed into a smaller
+patch of sky. Altogether a moving blob's brightness rises by about
+<Katex tex="\delta^{3+\alpha}" />, where <Katex tex="\alpha" /> describes its
+spectrum: at <Katex tex="\gamma = 10" />, tens of thousands of times head-on.
+From behind, it drops just as steeply. And seen exactly side-on, the source
+looks dimmer and redder than at rest, because of time dilation alone.
+
+## One-sided jets and blazars
+
+Black holes usually fire two jets, in opposite directions, at the same
+speed. Yet most quasar jets look one-sided: the jet coming towards us is
+boosted, the one going away is dimmed, and the ratio between them can run
+into the thousands. The jet of the galaxy M87 is bright and knotty; its
+counterjet is barely detectable. Measuring that ratio is one way to work out
+how fast a jet is moving, alongside
+[superluminal motion](/posts/superluminal-motion).
+
+When a jet points almost straight at us, we are inside its beam. These are
+blazars, and beaming makes them some of the brightest objects in the sky,
+flickering from radio to TeV gamma rays. Most of the extragalactic gamma-ray
+sources found by the Fermi telescope are blazars: not because they are
+common, but because beaming makes the few that face us impossible to miss.
+
+The same physics shapes the light of a single fast electron. Spiralling in a
+magnetic field, it beams its light into a 1/γ cone that sweeps past us once
+per orbit, which is why [synchrotron radiation](/posts/synchrotron-radiation)
+comes in brief flashes and spreads to high frequencies.
+
+## Gamma-ray burst jets
+
+Gamma-ray bursts, the brightest explosions in the universe, start with
+Lorentz factors of a few hundred. If their brightness is taken at face
+value, some of them released more energy than the mass of a star. Beaming
+offers a way out: perhaps the burst was a narrow jet, and we happened to be
+inside it.
+
+The afterglow gives the test. As the jet ploughs into the surrounding gas
+it slows, its γ falls, and its 1/γ beaming cone widens. While the cone is
+narrower than the jet, we can't tell the jet has edges. Once it's wider, we
+start to see the edges, there is less light than a sphere would give, and
+the afterglow suddenly fades faster: a "jet break". James Rhoads predicted
+it, and GRB 990510 showed a clear one in 1999. Measuring when the break
+happens gives the jet's width, and in 2001 Dale Frail and colleagues found
+that once each burst's energy is corrected for its jet, the energies cluster
+around a few times <Katex tex="10^{50}" /> erg (in gamma rays): enormous, but
+no longer impossible.
+
+Beaming also means most bursts are never seen: a jet a few degrees wide
+lights up well under 1% of the sky. And in 2017 we saw one from the side.
+The neutron star merger GW170817, found by its gravitational waves, came
+with a faint, delayed burst of gamma rays and an afterglow that slowly
+brightened for months instead of fading. The explanation: a narrow jet
+aimed about 20° away from us, whose light only reached us as it slowed and
+its beam widened.
+
+<SimPostSchema
+  title="Relativistic Beaming"
+  description="An interactive visualization of relativistic beaming: watch a source's light crowd into a forward cone as it speeds up, see how Doppler boosting makes blazars blinding and counterjets vanish, and find out how beaming bends a gamma-ray burst's afterglow."
+  url="https://astrosyo.com/posts/relativistic-beaming"
+  datePublished="2026-11-30"
+  authorName="Astrosyo"
+  keywords={["relativistic beaming", "doppler boosting", "headlight effect", "relativistic aberration", "blazar", "gamma-ray burst jet break"]}
+  image="/images/relativistic-beaming/thumbnail.webp"
+  articleSection="Astronomy"
+  isAccessibleForFree={true}
+  publisherName="Astrosyo"
+  publisherLogo="/images/shared/logo.webp"
+  hasPart={{
+    "@type": "SoftwareApplication",
+    "name": "Relativistic Beaming",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires modern browser",
+    "url": "https://astrosyo.com/posts/relativistic-beaming#simulation",
+    "description": "Interactive animation of a source's light crowding into a forward 1/γ cone as it speeds up, coloured by Doppler shift, with a polar plot of apparent brightness, plus a gamma-ray burst afterglow light curve showing the jet break, the true energy and the fraction of the sky the jets light."
+  }}
+/>
+
+<Changelog entries={["2026-11-30: Published."]} />
