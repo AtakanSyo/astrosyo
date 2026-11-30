@@ -57,8 +57,9 @@
 }
 
 /* "Check price" dropdown on the telescope cards: one button that unfolds a
-   small menu of stores downward, over the cards below. */
-.post-card--review {
+   small menu of stores downward, over the cards below. (Two classes, so it beats .post-card { overflow: hidden }
+   in cards.css whichever order the bundler puts the files in.) */
+.post-card.post-card--review {
   overflow: visible;
 }
 
