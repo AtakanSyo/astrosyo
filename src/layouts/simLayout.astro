@@ -6,6 +6,7 @@ import '../styles/postsGlobal.css';  // ← pulls in your global styles
 import '../styles/simGlobal.css';  // ← pulls in your global styles
 import SocialShare from '../components/SocialShare.astro';
 import FeedbackCTA from '../components/FeedbackCTA.astro';
+import StoryNext from '../components/StoryNext.astro';
 import { calculatorSlugs } from '../config/calculatorSlugs.js';
 
 const {
@@ -91,5 +92,6 @@ const articleStyle = [
 
     <slot />
   </article>
+  {isStory && <StoryNext slug={slug} />}
   <FeedbackCTA />
 </Layout>

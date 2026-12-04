@@ -8,10 +8,17 @@
 
 .related-reviews .related-reviews-title {
   max-width: none;
-  margin: 0 auto 1.75rem;
-  text-align: center;
+  /* Same quiet, left-aligned title as "Keep exploring" on stories. */
+  margin: 0 0 1.25rem;
+  text-align: left;
   font-family: 'Poiret One', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  font-size: clamp(1.8rem, 1.5vw + 1.1rem, 2.5rem);
+  font-size: clamp(1.3rem, 0.8vw + 1rem, 1.7rem);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+body:has(.review-light) .related-reviews .related-reviews-title {
+  color: rgba(0, 0, 0, 0.55);
 }
 
 

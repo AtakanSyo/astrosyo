@@ -1,0 +1,48 @@
+---
+/**
+ * StoryNext.astro
+ * "Keep exploring" at the end of a story: 4 more stories (next in its series,
+ * then related ones). See src/lib/storyPicks.js for how they're chosen.
+ *
+ * Props:
+ * - slug: string, the story being read (its file name without .mdx)
+ */
+import { pickStories } from '../lib/storyPicks.js';
+import { stories } from '../lib/storyIndex.js';
+import '../styles/storyNext.css';
+
+const { slug } = Astro.props;
+const picks = pickStories(slug, stories);
+---
+
+{picks.length > 0 && (
+  <section class="story-next" aria-labelledby="story-next-title">
+    <h2 id="story-next-title" class="story-next-title">Keep exploring</h2>
+    <ul class="story-next-grid">
+      {picks.map(({ story, slot, label }) => (
+        <li class="story-next-card" data-slot={slot}>
+          <a href={story.url} data-slot={slot} data-target={story.slug}>
+            {story.thumbnail && <img src={story.thumbnail} alt="" loading="lazy" decoding="async" />}
+            <span class="story-next-shade" aria-hidden="true"></span>
+            <span class="story-next-text">
+              <span class="story-next-label">{label}</span>
+              <span class="story-next-name">{story.title}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<script is:inline>
+  // Which picks get used, and from which slot (next, related, more).
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.story-next a');
+    if (!link || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'story_next_click', {
+      slot: link.dataset.slot,
+      target: link.dataset.target,
+    });
+  });
+</script>
