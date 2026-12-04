@@ -1,0 +1,92 @@
+/* "Similar Choices" section at the end of telescope reviews
+   (RelatedReviews.astro). The cards themselves are the shared review cards. */
+
+.related-reviews {
+  width: min(1240px, 100% - 2rem);
+  margin: 3.5rem auto 1rem;
+}
+
+.related-reviews .related-reviews-title {
+  max-width: none;
+  margin: 0 auto 1.75rem;
+  text-align: center;
+  font-family: 'Poiret One', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: clamp(1.8rem, 1.5vw + 1.1rem, 2.5rem);
+}
+
+
+.related-reviews-grid {
+  display: grid;
+  gap: clamp(14px, 2vw, 22px);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .related-reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .related-reviews-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.related-review {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+/* Keep an open "Check price" menu above the neighbouring cards. */
+.related-review:has(.card-price[open]) {
+  position: relative;
+  z-index: 1000;
+}
+
+.related-review .post-card {
+  flex: 1;
+}
+
+/* Four cards a row are narrower than on the telescopes page: smaller titles,
+   at most three lines, so long names don't run into the price row. */
+.related-review .post-card .post-card-title {
+  font-size: clamp(1.05rem, 0.5vw + 0.85rem, 1.3rem);
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.related-review-label {
+  align-self: flex-start;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 193, 119, 0.35);
+  background: rgba(246, 193, 119, 0.1);
+  color: rgb(246, 193, 119);
+  font-size: 0.8rem;
+  letter-spacing: 0.02em;
+}
+
+.related-review[data-slot='topPick'] .related-review-label {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Light-theme reviews (`theme: light`): darker amber for contrast on white. */
+body:has(.review-light) .related-review-label {
+  border-color: rgba(154, 91, 12, 0.35);
+  background: rgba(154, 91, 12, 0.08);
+  color: #9a5b0c;
+}
+
+body:has(.review-light) .related-review[data-slot='topPick'] .related-review-label {
+  border-color: rgba(0, 0, 0, 0.15);
+  background: rgba(0, 0, 0, 0.04);
+  color: #222;
+}

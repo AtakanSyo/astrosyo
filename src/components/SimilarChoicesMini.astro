@@ -1,0 +1,50 @@
+---
+/**
+ * SimilarChoicesMini.astro
+ * Compact "Similar choices" box just below a telescope review's header: the
+ * same picks as the full section at the end of the review (RelatedReviews),
+ * as small rows. On wide screens it sits in the empty space to the right of
+ * the text; on narrower ones it sits right-aligned above it.
+ *
+ * Props:
+ * - slug: string, the review being read (its file name without .mdx)
+ */
+import fs from 'node:fs';
+import { pickRelated } from '../lib/relatedReviews.js';
+import { telescopeReviews } from '../lib/reviewIndex.js';
+import '../styles/similarChoicesMini.css';
+
+const { slug } = Astro.props;
+const picks = pickRelated(slug, telescopeReviews);
+
+// 96 px thumbnails from scripts/make-review-mini-thumbs.mjs; the full
+// thumbnail if a review doesn't have one yet.
+const mini = (r) => {
+  const path = `/images/review-mini/${r.slug}.webp`;
+  return fs.existsSync(`public${path}`) ? path : r.thumbnail;
+};
+---
+
+{picks.length > 0 && (
+  <div class="similar-mini-anchor">
+    <aside class="similar-mini" aria-labelledby="similar-mini-title" data-placement="top">
+      <p id="similar-mini-title" class="similar-mini-title">Similar choices</p>
+      <ul class="similar-mini-list">
+        {picks.map(({ review, slot, label }) => (
+          <li>
+            <a class="similar-mini-item related-review" href={review.url} data-slot={slot} data-target={review.slug}>
+              <img src={mini(review)} alt="" width="44" height="44" loading="lazy" decoding="async" />
+              <span class="similar-mini-text">
+                <span class="similar-mini-name">{review.title}</span>
+                <span class="similar-mini-label">{label}</span>
+              </span>
+              <span class="similar-mini-score" aria-label={`Rated ${review.rating.toFixed(1)} out of 10`}>
+                {review.rating.toFixed(1)}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+)}

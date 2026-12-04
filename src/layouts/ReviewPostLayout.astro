@@ -6,6 +6,10 @@ import '../styles/reviewPost.css';
 import '../styles/reviewHero.css';
 import '../styles/reviewLight.css';
 import FeedbackCTA from '../components/FeedbackCTA.astro';
+import RelatedReviews from '../components/RelatedReviews.astro';
+import SimilarChoicesMini from '../components/SimilarChoicesMini.astro';
+// The review's file name, e.g. celestron-nexstar-8se-review, for the "Similar Choices" picks.
+const reviewSlug = String(Astro.props.file ?? '').split('/').pop()?.replace(/\.mdx?$/, '') ?? '';
 import ScoreBadge from '../components/ScoreBadge.astro';
 import { getVendors } from '../utils/vendors.js';
 import { coverFraming } from '../utils/coverFraming.js';
@@ -194,6 +198,8 @@ const contributeHref =
     </div>
   </section>
 
+  {Astro.props.frontmatter?.subcategory === 'telescopes' && <SimilarChoicesMini slug={reviewSlug} />}
+
   <article class="post review-post centered_flex">
     <slot />
   </article>
@@ -256,6 +262,8 @@ const contributeHref =
       });
     })();
   </script>
+
+  {Astro.props.frontmatter?.subcategory === 'telescopes' && <RelatedReviews slug={reviewSlug} />}
 
   <FeedbackCTA />
 

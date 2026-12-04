@@ -1,0 +1,55 @@
+---
+/**
+ * RelatedReviews.astro
+ * "Similar Choices" cards at the end of a telescope review: a closest
+ * alternative, a step up, a cheaper option and a top pick (see
+ * src/lib/relatedReviews.js for how they're chosen).
+ *
+ * Props:
+ * - slug: string, the review being read (its file name without .mdx)
+ */
+import ReviewCard from './reviewCard.astro';
+import { pickRelated } from '../lib/relatedReviews.js';
+import { telescopeReviews } from '../lib/reviewIndex.js';
+import '../styles/relatedReviews.css';
+
+const { slug } = Astro.props;
+const picks = pickRelated(slug, telescopeReviews);
+---
+
+{picks.length > 0 && (
+  <section class="related-reviews" aria-labelledby="related-reviews-title">
+    <h2 id="related-reviews-title" class="related-reviews-title">Similar Choices</h2>
+    <div class="related-reviews-grid">
+      {picks.map(({ review, slot, label }) => (
+        <div class="related-review" data-slot={slot} data-target={review.slug}>
+          <span class="related-review-label">{label}</span>
+          <ReviewCard
+            url={review.url}
+            title={review.title}
+            scoreText={review.rating.toFixed(1)}
+            thumbnail={review.thumbnail}
+            affiliate={review.affiliate}
+            type={review.type}
+          />
+        </div>
+      ))}
+    </div>
+  </section>
+)}
+
+<script is:inline>
+  // Which suggestions get used: a click on a card (here or in the compact
+  // box under the header, placement "top"), or on a store in its "Check price" menu.
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest && e.target.closest('.related-review a, a.related-review');
+    if (!link || typeof window.gtag !== 'function') return;
+    var card = link.closest('.related-review');
+    var box = link.closest('[data-placement]');
+    window.gtag('event', link.closest('.card-price-menu') ? 'related_review_price_click' : 'related_review_click', {
+      slot: card.dataset.slot,
+      target: card.dataset.target,
+      placement: box ? box.dataset.placement : 'bottom',
+    });
+  });
+</script>
