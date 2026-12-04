@@ -8,6 +8,7 @@ import '../styles/aprilCards.css';
 import '../styles/search.css';
 import '../styles/category.css';
 import PostCard from "../components/AprilPostCard.astro"; // ✅ new
+import ReviewCard from "../components/reviewCard.astro";
 
 
 // 1) load and sort all posts
@@ -106,6 +107,22 @@ const CATS = [
                   // Review cards also show the overall rating, as on the telescopes page.
                   const overall = Number(frontmatter.rating?.overall);
                   const scoreText = isReview && Number.isFinite(overall) ? overall.toFixed(1) : undefined;
+                  // Reviews use the same card as the telescopes page and the
+                  // review pages' "Similar Choices": score, telescope type and
+                  // a "Check price" menu.
+                  if (isReview) {
+                    return (
+                      <ReviewCard
+                        url={url}
+                        title={cardFrontmatter.title}
+                        scoreText={scoreText}
+                        thumbnail={thumb}
+                        affiliate={frontmatter.affiliate ?? {}}
+                        type={frontmatter.telescopeType}
+                        class="home-review-card"
+                      />
+                    );
+                  }
                   return (
                     <PostCard
                       url={url}

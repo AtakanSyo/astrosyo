@@ -38,7 +38,7 @@ import '../styles/cards.css';
 import '../styles/reviewCard.css';
 ---
 
-<div class="post-card post-card--review">
+<div class={["post-card post-card--review", extraClass].filter(Boolean).join(" ")}>
   <a href={url} class={linkClass}>
     {scoreText !== undefined && scoreText !== null && scoreText !== "" && (
       <ScoreBadge score={scoreText} />
