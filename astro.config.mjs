@@ -13,9 +13,10 @@ import forceUtf8ForHtml from "./src/plugins/vite-plugin-force-utf8.js";
 
 export default defineConfig({
   site: 'https://www.astrosyo.com',
+  trailingSlash: 'always',
   redirects: {
-    '/cosmic-stories': '/stories',
-    '/posts/solar-system-planets-in-order': '/posts/solar-system-row',
+    '/cosmic-stories': '/stories/',
+    '/posts/solar-system-planets-in-order': '/posts/solar-system-row/',
   },
   integrations: [
     mdx({
