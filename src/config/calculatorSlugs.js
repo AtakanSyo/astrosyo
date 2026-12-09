@@ -50,3 +50,10 @@ export const calculatorSlugs = [
   "true-field-of-view-calculator",
   "xray-hardness-ratio-calculator"
 ];
+
+// Whether a page URL is a calculator. Compares slugs, so it works with or
+// without the trailing slash (the site uses trailingSlash: 'always', so page
+// URLs look like /posts/hubble-law-calculator/).
+const calculatorSet = new Set(calculatorSlugs);
+export const isCalculatorUrl = (url) =>
+  calculatorSet.has(String(url ?? '').split('/').filter(Boolean).pop());

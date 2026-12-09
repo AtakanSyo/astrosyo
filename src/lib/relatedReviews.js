@@ -41,7 +41,7 @@ export const LABELS = {
 export function toReview(slug, fm) {
   return {
     slug,
-    url: `/posts/${slug}`,
+    url: `/posts/${slug}/`,
     title: String(fm.title ?? slug).replace(/ (Review|Overview)$/, ''),
     type: fm.telescopeType ?? '',
     family: FAMILY[fm.telescopeType] ?? 'other',

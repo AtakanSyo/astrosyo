@@ -1,10 +1,9 @@
 ---
-import { calculatorSlugs } from '../config/calculatorSlugs.js';
+import { isCalculatorUrl } from '../config/calculatorSlugs.js';
 import Layout from '../layouts/Layout.astro';
 import '@fontsource/poiret-one';
 import '../styles/storiesPage.css';
 
-const calculatorUrls = new Set(calculatorSlugs.map(slug => `/posts/${slug}`));
 
 const allPosts = Object.values(
   import.meta.glob('./posts/*.{md,mdx}', { eager: true })
@@ -21,7 +20,7 @@ function hasCat(frontmatter: any, needle: string) {
 }
 
 const simPosts = allPosts
-  .filter(({ frontmatter, url }) => !frontmatter?.hidden && hasCat(frontmatter, 'simulation') && !calculatorUrls.has(url))
+  .filter(({ frontmatter, url }) => !frontmatter?.hidden && hasCat(frontmatter, 'simulation') && !isCalculatorUrl(url))
   .sort((a, b) => new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime());
 
 // Groups for the filter chips. A story can set `storyType:` in its

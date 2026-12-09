@@ -22,7 +22,7 @@ export function getKeywordMap() {
     // Derive slug (from frontmatter or filename)
     const slug = data.slug || file.replace(/\.(md|mdx)$/, '');
     // Use /posts/ instead of /blog/
-    const url = `/posts/${slug}`;
+    const url = `/posts/${slug}/`;
 
     // Add full title as a keyword
     if (typeof data.title === 'string') {

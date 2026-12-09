@@ -22,7 +22,7 @@ export default function remarkInternalLinks() {
       const raw = fs.readFileSync(fullPath, 'utf8');
       const { data } = matter(raw);
       const slug = data.slug || filename.replace(/\.(md|mdx)$/, '');
-      currentUrl = `/posts/${slug}`;
+      currentUrl = `/posts/${slug}/`;
     } catch {
       // fallback: do not filter if error
       currentUrl = null;

@@ -1,5 +1,5 @@
 ---
-import { calculatorSlugs } from '../config/calculatorSlugs.js';
+import { isCalculatorUrl } from '../config/calculatorSlugs.js';
 import Layout from '../layouts/Layout.astro';
 import '../styles/index.css';
 import '../styles/simGlobal.css';
@@ -7,7 +7,6 @@ import '../styles/cards.css';
 import '../styles/interactives.css';
 import PostCard from "../components/AprilPostCard.astro";
 
-const calculatorUrls = new Set(calculatorSlugs.map(slug => `/posts/${slug}`));
 
 const allPosts = Object.values(
   import.meta.glob('./posts/*.{md,mdx}', { eager: true })
@@ -28,13 +27,15 @@ function hasCat(frontmatter: any, needle: string) {
 }
 
 const simPostsAll = allPosts
-  .filter(({ frontmatter, url }) => !frontmatter?.hidden && calculatorUrls.has(url))
+  .filter(({ frontmatter, url }) => !frontmatter?.hidden && isCalculatorUrl(url))
   .sort((a, b) => new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime());
 
+// Matches with or without the trailing slash.
+const trimSlash = (u: string) => String(u ?? '').replace(/\/+$/, '');
 const matchesFeatured = (post: any, ref: string) => {
   if (!ref) return false;
   const slug = post.frontmatter?.slug;
-  return post.url === ref || slug === ref || `/posts/${slug}` === ref;
+  return trimSlash(post.url) === trimSlash(ref) || slug === ref || `/posts/${slug}` === trimSlash(ref);
 };
 
 const featuredPosts = featuredOrder

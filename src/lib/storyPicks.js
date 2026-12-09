@@ -22,7 +22,7 @@ const topicName = (t) => t.replace(/-/g, ' ');
 export function toStory(slug, fm) {
   return {
     slug,
-    url: `/posts/${slug}`,
+    url: `/posts/${slug}/`,
     title: fm.title ?? slug,
     thumbnail: fm.thumbnail ?? '',
     storyType: fm.storyType ?? '',

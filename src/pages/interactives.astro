@@ -28,10 +28,12 @@ const simPostsAll = allPosts
   .filter(({ frontmatter }) => !frontmatter?.hidden && hasCat(frontmatter, 'simulation'))
   .sort((a, b) => new Date(b.frontmatter.pubDate).getTime() - new Date(a.frontmatter.pubDate).getTime());
 
+// Matches with or without the trailing slash.
+const trimSlash = (u: string) => String(u ?? '').replace(/\/+$/, '');
 const matchesFeatured = (post: any, ref: string) => {
   if (!ref) return false;
   const slug = post.frontmatter?.slug;
-  return post.url === ref || slug === ref || `/posts/${slug}` === ref;
+  return trimSlash(post.url) === trimSlash(ref) || slug === ref || `/posts/${slug}` === trimSlash(ref);
 };
 
 const featuredPosts = featuredOrder

@@ -1,5 +1,5 @@
 ---
-import { calculatorSlugs } from '../config/calculatorSlugs.js';
+import { isCalculatorUrl } from '../config/calculatorSlugs.js';
 // imports stay the same
 import Layout from '../layouts/Layout.astro';
 import '@fontsource/poiret-one';
@@ -31,10 +31,9 @@ function hasCat(frontmatter: any, needle: string) {
   return normalizeCat(frontmatter.category ?? frontmatter.categories).includes(needle);
 }
 function latestByCategory(key: string, n = 6) {
-  return allPosts.filter(({ frontmatter, url }) => key === 'calculators' ? calculatorUrls.has(url) : hasCat(frontmatter, key) && (key !== 'simulation' || !calculatorUrls.has(url))).slice(0, n);
+  return allPosts.filter(({ frontmatter, url }) => key === 'calculators' ? isCalculatorUrl(url) : hasCat(frontmatter, key) && (key !== 'simulation' || !isCalculatorUrl(url))).slice(0, n);
 }
 
-const calculatorUrls = new Set(calculatorSlugs.map(slug => `/posts/${slug}`));
 
 // category config
 const CATS = [
