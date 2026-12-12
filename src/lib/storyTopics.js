@@ -29,3 +29,12 @@ export const TOPICS = [
   'machine-learning',
 ];
 
+
+// How each storyType is named on the page (the /stories filter chips use the same names).
+export const STORY_TYPE_LABELS = {
+  solar: 'Solar System',
+  size: 'Size comparisons',
+  stars: 'Stars & galaxies',
+  physics: 'Physics',
+  history: 'History',
+};

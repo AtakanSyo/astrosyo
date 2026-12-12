@@ -86,7 +86,10 @@
 /* Outer wrapper */
 .sim-stage {
   position: relative;
-  background: linear-gradient(160deg, rgb(24, 24, 24), rgb(26, 26, 26));  margin-top: .5rem;
+  /* grey while the canvas fades in, melting into the black page at the top
+     and bottom so the stage has no hard edges */
+  background: linear-gradient(to bottom, #000 0%, rgb(25, 25, 25) 22%, rgb(25, 25, 25) 78%, #000 100%);
+  margin-top: .5rem;
   width: 100%;
   max-height: 60vh;
   margin-inline: auto; /* center */
