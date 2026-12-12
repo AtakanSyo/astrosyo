@@ -37,7 +37,7 @@ export function getSizeTestRows() {
     { test: "Earth mean density", inputs: "R=6371 km, M=5.9722e24 kg", expected: "5.51 g/cm³", computed: `${fmt(densityGcc(6371, 5.9722e24), 3)} g/cm³`, pass: close(densityGcc(6371, 5.9722e24), 5.514, 0.1) },
     { test: "Saturn is less dense than water", inputs: "Saturn", expected: "< 1 g/cm³", computed: `${fmt(densityGcc(B.saturn.radiusKm, B.saturn.massKg), 3)} g/cm³`, pass: densityGcc(B.saturn.radiusKm, B.saturn.massKg) < 1 },
     { test: "Largest first, either order", inputs: "Moon, Earth", expected: "Earth", computed: bySize(B.moon, B.earth)[0].name, pass: bySize(B.moon, B.earth)[0].key === "earth" },
-    { test: "Pair page found in either order", inputs: "mercury, mars", expected: "/posts/mercury-mars-size-comparison", computed: String(pairPage("mercury", "mars")), pass: pairPage("mercury", "mars") === "/posts/mercury-mars-size-comparison" },
+    { test: "Pair page found in either order", inputs: "mercury, mars", expected: "/posts/mercury-mars-size-comparison/", computed: String(pairPage("mercury", "mars")), pass: pairPage("mercury", "mars") === "/posts/mercury-mars-size-comparison/" },
     { test: "Zero radius rejected", inputs: "R=0", expected: "null", computed: String(densityGcc(0, 1e24)), pass: densityGcc(0, 1e24) === null },
   ];
 }

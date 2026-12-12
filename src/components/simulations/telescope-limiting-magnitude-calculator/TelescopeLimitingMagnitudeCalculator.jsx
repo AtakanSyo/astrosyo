@@ -290,8 +290,8 @@ export default function TelescopeLimitingMagnitudeCalculator() {
           <p className="tmc-note">
             These limits are for stars and other point-like targets. Galaxies and nebulae spread their light over an area,
             so one listed at magnitude {Math.floor(result.limit - 1)} can still be invisible in this scope. Related: the{" "}
-            <a href="/posts/exit-pupil-calculator">Exit Pupil Calculator</a> and the{" "}
-            <a href="/posts/telescope-angular-resolution-calculator">Telescope Angular Resolution Calculator</a>.
+            <a href="/posts/exit-pupil-calculator/">Exit Pupil Calculator</a> and the{" "}
+            <a href="/posts/telescope-angular-resolution-calculator/">Telescope Angular Resolution Calculator</a>.
           </p>
         </>
       )}

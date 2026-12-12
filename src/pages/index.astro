@@ -37,9 +37,9 @@ function latestByCategory(key: string, n = 6) {
 
 // category config
 const CATS = [
-  { key: 'simulation',    label: 'Stories',   cta: 'Go to the story →', link: '/stories' },
-  { key: 'reviews',        label: 'Reviews',        cta: 'Read the review →' , link: '/telescopes'},
-  { key: 'calculators', label: 'Calculators', cta: 'Open calculator →', link: '/calculators' },
+  { key: 'simulation',    label: 'Stories',   cta: 'Go to the story →', link: '/stories/' },
+  { key: 'reviews',        label: 'Reviews',        cta: 'Read the review →' , link: '/telescopes/'},
+  { key: 'calculators', label: 'Calculators', cta: 'Open calculator →', link: '/calculators/' },
   // { key: 'informational', label: 'Informational Posts',         cta: 'Read the guide →' },
   // { key: 'nasa',          label: 'NASA Posts',           cta: 'See the article →' },
 ];
@@ -53,17 +53,17 @@ const CATS = [
           <!-- CTA ROW -->
           <div class="cta-row-wrapper">
             <div class="cta-row">
-              <a href="/telescopes" class="cta cta--primary" onclick="window.gtag?.('event', 'explore_telescopes_cta')">
+              <a href="/telescopes/" class="cta cta--primary" onclick="window.gtag?.('event', 'explore_telescopes_cta')">
                 <span class="cta-label">Explore Telescopes</span>
                 <span class="cta-arrow">→</span>
               </a>
 
-              <a href="/stories" class="cta cta--quiet" onclick="window.gtag?.('event', 'cosmic_stories_cta')">
+              <a href="/stories/" class="cta cta--quiet" onclick="window.gtag?.('event', 'cosmic_stories_cta')">
                 <span class="cta-label">Stories</span>
                 <span class="cta-arrow">→</span>
               </a>
 
-              <a href="/top-telescopes" class="cta cta--quiet" onclick="window.gtag?.('event', 'top_ten_cta')">
+              <a href="/top-telescopes/" class="cta cta--quiet" onclick="window.gtag?.('event', 'top_ten_cta')">
                 <span class="cta-label">Top 10 Telescope Picks</span>
                 <span class="cta-arrow">→</span>
               </a>

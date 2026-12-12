@@ -258,10 +258,10 @@ export default function BlackHoleCalculator() {
                 </tr>
               </thead>
               <tbody>
-                {row("Schwarzschild radius", <Length m={r.rs} />, "/posts/schwarzschild-radius-calculator")}
+                {row("Schwarzschild radius", <Length m={r.rs} />, "/posts/schwarzschild-radius-calculator/")}
                 {row("Event horizon (with spin)", <Length m={r.horizon} />)}
                 {row("Photon orbit (equatorial)", <Length m={r.photonSphere} />)}
-                {row("Innermost stable circular orbit", <Length m={r.isco} />, "/posts/black-hole-isco-calculator")}
+                {row("Innermost stable circular orbit", <Length m={r.isco} />, "/posts/black-hole-isco-calculator/")}
                 {row("Light crossing time (across 2 r_s)", <Duration s={r.lightCrossingS} />)}
               </tbody>
               <thead>
@@ -272,8 +272,8 @@ export default function BlackHoleCalculator() {
               </thead>
               <tbody>
                 {row("Mean density inside r_s", <Sci n={r.density} unit="kg/m³" />)}
-                {row("Accretion efficiency (mass → light)", `${(r.efficiency * 100).toFixed(1)}%`, "/posts/black-hole-isco-calculator")}
-                {row("Eddington luminosity", <><Sci n={r.eddingtonW} unit="W" /> (<Sci n={r.eddingtonW / L_SUN} /> L☉)</>, "/posts/eddington-luminosity-calculator")}
+                {row("Accretion efficiency (mass → light)", `${(r.efficiency * 100).toFixed(1)}%`, "/posts/black-hole-isco-calculator/")}
+                {row("Eddington luminosity", <><Sci n={r.eddingtonW} unit="W" /> (<Sci n={r.eddingtonW / L_SUN} /> L☉)</>, "/posts/eddington-luminosity-calculator/")}
               </tbody>
               <thead>
                 <tr>
@@ -287,14 +287,14 @@ export default function BlackHoleCalculator() {
                   <>
                     <Sci n={r.hawkingK} unit="K" /> ({r.hawkingK > CMB_TEMPERATURE_K ? "hotter" : "colder"} than the 2.7 K CMB)
                   </>,
-                  "/posts/hawking-temperature-calculator",
+                  "/posts/hawking-temperature-calculator/",
                 )}
                 {row(
                   "Evaporation time",
                   <>
                     <Duration s={r.evaporationYears * SECONDS_PER_YEAR} /> (<Sci n={r.evaporationYears / AGE_OF_UNIVERSE_YEARS} />× the universe's age)
                   </>,
-                  "/posts/black-hole-evaporation-time-calculator",
+                  "/posts/black-hole-evaporation-time-calculator/",
                 )}
               </tbody>
               <thead>
@@ -311,7 +311,7 @@ export default function BlackHoleCalculator() {
                   <>
                     <Length m={r.sunTidalRadius} /> ({r.sunSwallowedWhole ? "inside the horizon: swallowed whole" : "outside the horizon: a visible tidal disruption flare"})
                   </>,
-                  "/posts/tidal-disruption-radius-calculator",
+                  "/posts/tidal-disruption-radius-calculator/",
                 )}
               </tbody>
             </table>

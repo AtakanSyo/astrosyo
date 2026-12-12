@@ -294,8 +294,8 @@ export default function TelescopeFocalLengthCalculator() {
 
           <p className="tmc-note">
             Next: see what magnification an eyepiece gives in this scope with the{" "}
-            <a href="/posts/telescope-magnification-calculator">Telescope Magnification Calculator</a>, or which eyepieces
-            suit it with the <a href="/posts/exit-pupil-calculator">Exit Pupil Calculator</a>.
+            <a href="/posts/telescope-magnification-calculator/">Telescope Magnification Calculator</a>, or which eyepieces
+            suit it with the <a href="/posts/exit-pupil-calculator/">Exit Pupil Calculator</a>.
           </p>
         </>
       )}

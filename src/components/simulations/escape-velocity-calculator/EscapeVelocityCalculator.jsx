@@ -347,7 +347,7 @@ export default function EscapeVelocityCalculator() {
                 <Katex tex={String.raw`v_{\rm esc} = \sqrt{2GM/r}`} /> and <Katex tex="r_s = 2GM/c^2" /> are the same formula — one solved for speed, the
                 other solved for the radius where that speed hits the speed of light. See this
                 site's{" "}
-                <a href="/posts/schwarzschild-radius-calculator">Schwarzschild Radius Calculator</a>{" "}
+                <a href="/posts/schwarzschild-radius-calculator/">Schwarzschild Radius Calculator</a>{" "}
                 for the other direction.
               </p>
             </div>

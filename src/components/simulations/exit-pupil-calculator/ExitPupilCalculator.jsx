@@ -308,8 +308,8 @@ export default function ExitPupilCalculator() {
           )}
 
           <p className="tmc-note">
-            Related: the <a href="/posts/telescope-magnification-calculator">Telescope Magnification Calculator</a> and
-            the <a href="/posts/telescope-focal-length-calculator">Focal Length &amp; Focal Ratio Calculator</a>.
+            Related: the <a href="/posts/telescope-magnification-calculator/">Telescope Magnification Calculator</a> and
+            the <a href="/posts/telescope-focal-length-calculator/">Focal Length &amp; Focal Ratio Calculator</a>.
           </p>
         </>
       )}

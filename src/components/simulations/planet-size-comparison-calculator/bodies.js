@@ -39,18 +39,18 @@ export const BODY_BY_KEY = Object.fromEntries(BODIES.map((b) => [b.key, b]));
 // Existing true-scale 3D comparison pages on this site, keyed by pair
 // (order-independent).
 const PAIR_PAGES = {
-  "earth|moon": "/posts/earth-moon-size-comparison",
-  "earth|neptune": "/posts/earth-neptune-size-comparison",
-  "earth|jupiter": "/posts/jupiter-earth-size-comparison",
-  "jupiter|neptune": "/posts/jupiter-neptune-size-comparison",
-  "jupiter|venus": "/posts/jupiter-venus-size-comparison",
-  "earth|mars": "/posts/mars-earth-size-comparison",
-  "jupiter|mercury": "/posts/mercury-jupiter-size-comparison",
-  "mars|mercury": "/posts/mercury-mars-size-comparison",
-  "jupiter|saturn": "/posts/saturn-jupiter-size-comparison",
-  "neptune|saturn": "/posts/saturn-neptune-size-comparison",
-  "saturn|uranus": "/posts/saturn-uranus-size-comparison",
-  "moon|pluto": "/posts/pluto-moon-size-comparison",
+  "earth|moon": "/posts/earth-moon-size-comparison/",
+  "earth|neptune": "/posts/earth-neptune-size-comparison/",
+  "earth|jupiter": "/posts/jupiter-earth-size-comparison/",
+  "jupiter|neptune": "/posts/jupiter-neptune-size-comparison/",
+  "jupiter|venus": "/posts/jupiter-venus-size-comparison/",
+  "earth|mars": "/posts/mars-earth-size-comparison/",
+  "jupiter|mercury": "/posts/mercury-jupiter-size-comparison/",
+  "mars|mercury": "/posts/mercury-mars-size-comparison/",
+  "jupiter|saturn": "/posts/saturn-jupiter-size-comparison/",
+  "neptune|saturn": "/posts/saturn-neptune-size-comparison/",
+  "saturn|uranus": "/posts/saturn-uranus-size-comparison/",
+  "moon|pluto": "/posts/pluto-moon-size-comparison/",
 };
 
 export function pairPage(a, b) {

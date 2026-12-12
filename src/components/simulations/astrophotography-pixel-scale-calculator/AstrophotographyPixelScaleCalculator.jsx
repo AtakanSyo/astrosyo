@@ -332,8 +332,8 @@ export default function AstrophotographyPixelScaleCalculator() {
           </div>
 
           <p className="tmc-note">
-            Related: the <a href="/posts/telescope-focal-length-calculator">Focal Length &amp; Focal Ratio Calculator</a> (for
-            reducers and Barlows) and the <a href="/posts/true-field-of-view-calculator">True Field of View Calculator</a> for
+            Related: the <a href="/posts/telescope-focal-length-calculator/">Focal Length &amp; Focal Ratio Calculator</a> (for
+            reducers and Barlows) and the <a href="/posts/true-field-of-view-calculator/">True Field of View Calculator</a> for
             the same framing question at the eyepiece.
           </p>
         </>

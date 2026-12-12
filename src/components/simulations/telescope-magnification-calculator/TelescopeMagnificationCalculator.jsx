@@ -256,7 +256,7 @@ export default function TelescopeMagnificationCalculator() {
                 {result.classification.level === "empty" && (
                   <>
                     {" "}See the{" "}
-                    <a href="/posts/telescope-angular-resolution-calculator">Telescope Angular Resolution Calculator</a>{" "}
+                    <a href="/posts/telescope-angular-resolution-calculator/">Telescope Angular Resolution Calculator</a>{" "}
                     for the diffraction-limited detail this aperture can actually deliver, no matter the eyepiece.
                   </>
                 )}

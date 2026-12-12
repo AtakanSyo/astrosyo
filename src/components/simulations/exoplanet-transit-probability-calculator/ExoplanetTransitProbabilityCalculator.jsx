@@ -270,7 +270,7 @@ export default function ExoplanetTransitProbabilityCalculator() {
       <p className="etp-explainer">
         For a randomly oriented orbital plane, the chance we happen to see a transit at all is
         geometric, not astrophysical: <Katex tex={String.raw`P \approx (R_\star + R_p)/a`} />. It pairs with this site's{" "}
-        <a href="/posts/exoplanet-transit-depth-calculator">Transit Depth Calculator</a> — one
+        <a href="/posts/exoplanet-transit-depth-calculator/">Transit Depth Calculator</a> — one
         answers "how likely are we to see it," the other "how big would the dip be if we did."
       </p>
 
