@@ -521,3 +521,27 @@ body:has(.review-light) .review-hero-contribute a:focus-visible {
     animation: none;
   }
 }
+
+/* The band starts at the very top of the page, under the translucent site
+   header, like the homepage hero. The extra top padding keeps the content
+   clear of the header. */
+.review-hero {
+  margin-top: calc(var(--header-height) * -1);
+  padding-top: calc(var(--header-height) + clamp(2rem, 6vh, 4.5rem));
+  min-height: calc(min(90vh, 920px) + var(--header-height));
+}
+
+@media (max-width: 768px) {
+  .review-hero {
+    margin-top: calc(var(--header-height-mobile) * -1);
+    padding-top: calc(var(--header-height-mobile) + clamp(2rem, 6vh, 4.5rem));
+    min-height: calc(min(90vh, 920px) + var(--header-height-mobile));
+  }
+}
+
+@media (max-width: 760px) {
+  .review-hero {
+    padding-top: calc(var(--header-height-mobile) + 1.25rem);
+    min-height: 0;
+  }
+}
